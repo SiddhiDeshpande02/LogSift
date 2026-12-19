@@ -14,8 +14,8 @@ const DAY = 24 * 60 * 60 * 1000;
 const afterRetention = (date, days) => new Date(new Date(date).getTime() + days * DAY);
 
 /** Hooks run after a batch is persisted (Phase 6 registers new-pattern detection here). */
-const afterBatchHooks = [];
-export const onBatchPersisted = (hook) => afterBatchHooks.push(hook);
+const afterBatchHooks = new Set();
+export const onBatchPersisted = (hook) => afterBatchHooks.add(hook);
 
 /** 1. Templates: upsert + $inc, so counters stay correct across batches and restarts. */
 function persistTemplates(projectId, miner, clusters) {
@@ -90,13 +90,21 @@ function persistBuckets(projectId, clusters, retentionDays) {
 async function updateProjectStats(projectId, events) {
   if (!events.length) return null;
   const times = events.map((e) => e.ts.getTime());
+  const first = new Date(Math.min(...times));
+  const last = new Date(Math.max(...times));
+  // Pipeline update: a missing *or null* value counts as "this batch". A plain $min would
+  // keep null forever, because MongoDB orders null below every date (BUG_LOG #2).
   const before = await Project.findOneAndUpdate(
     { _id: projectId },
-    {
-      $inc: { 'stats.totalLines': events.length },
-      $min: { 'stats.firstEventAt': new Date(Math.min(...times)) },
-      $max: { 'stats.lastEventAt': new Date(Math.max(...times)) },
-    },
+    [
+      {
+        $set: {
+          'stats.totalLines': { $add: [{ $ifNull: ['$stats.totalLines', 0] }, events.length] },
+          'stats.firstEventAt': { $min: [{ $ifNull: ['$stats.firstEventAt', first] }, first] },
+          'stats.lastEventAt': { $max: [{ $ifNull: ['$stats.lastEventAt', last] }, last] },
+        },
+      },
+    ],
     { new: false, projection: { stats: 1 } },
   ).lean();
   return before?.stats ?? null;

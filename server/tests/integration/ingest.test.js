@@ -83,6 +83,10 @@ describe('POST /api/v1/ingest', () => {
     expect(buckets.reduce((sum, b) => sum + b.count, 0)).toBe(6);
     const stored = await Project.findById(project.id).lean();
     expect(stored.stats.totalLines).toBe(6);
+    // Regression (BUG_LOG #2): firstEventAt must be set, not stuck at null.
+    const times = events.map((e) => e.ts.getTime());
+    expect(stored.stats.firstEventAt.getTime()).toBe(Math.min(...times));
+    expect(stored.stats.lastEventAt.getTime()).toBe(Math.max(...times));
   });
 
   it('keeps raw values when the project disables PII redaction', async () => {

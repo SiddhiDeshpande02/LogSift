@@ -34,8 +34,9 @@ const projectSchema = new mongoose.Schema(
     // Maintained at ingest; used for the overview and the new-pattern warm-up rule.
     stats: {
       totalLines: { type: Number, default: 0 },
-      firstEventAt: { type: Date, default: null },
-      lastEventAt: { type: Date, default: null },
+      // No default: unset until the first event (see the pipeline update in ingest.service).
+      firstEventAt: { type: Date },
+      lastEventAt: { type: Date },
     },
   },
   { timestamps: true },
@@ -57,7 +58,11 @@ export function toPublicProject(project) {
     apiKeyPrefix: project.apiKeyPrefix,
     settings: project.settings,
     dailyQuota: project.dailyQuota,
-    stats: project.stats ?? { totalLines: 0, firstEventAt: null, lastEventAt: null },
+    stats: {
+      totalLines: project.stats?.totalLines ?? 0,
+      firstEventAt: project.stats?.firstEventAt ?? null,
+      lastEventAt: project.stats?.lastEventAt ?? null,
+    },
     createdAt: project.createdAt,
     updatedAt: project.updatedAt,
   };
