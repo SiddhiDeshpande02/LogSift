@@ -6,11 +6,14 @@ import { getConfig } from './config/env.js';
 import { logger } from './config/logger.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { requestId } from './middleware/requestId.js';
+import { requireAuth } from './middleware/requireAuth.js';
+import { requireProject } from './middleware/requireProject.js';
 import { authRouter } from './modules/auth/auth.routes.js';
 import { healthRouter } from './modules/health/health.routes.js';
 import { ingestRouter } from './modules/ingest/ingest.routes.js';
 import { mineRouter } from './modules/mine/mine.routes.js';
 import { projectsRouter } from './modules/projects/projects.routes.js';
+import { templatesRouter } from './modules/templates/templates.routes.js';
 
 /**
  * Build the Express application without opening a port or a database connection.
@@ -44,6 +47,8 @@ export function createApp() {
   app.use(healthRouter);
   app.use('/api/auth', authRouter);
   app.use('/api/projects', projectsRouter);
+  // Project data routes: auth + ownership check once, for everything below /:id.
+  app.use('/api/projects/:id', requireAuth, requireProject, templatesRouter);
   app.use('/api/mine', mineRouter);
 
   app.use(notFoundHandler);

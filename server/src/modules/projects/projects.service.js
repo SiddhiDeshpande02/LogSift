@@ -52,11 +52,21 @@ export async function createProject(ownerId, { name, settings }) {
   return { project: toPublicProject(project), apiKey: key };
 }
 
-/** @param {string} ownerId @param {string} projectId */
-export async function getProject(ownerId, projectId) {
+/**
+ * The owner's project as a lean document (with settings and stats), or 404.
+ * Used by every project-scoped route as its ownership check.
+ * @param {string} ownerId
+ * @param {string} projectId
+ */
+export async function findOwnedProject(ownerId, projectId) {
   const project = await Project.findOne(ownedFilter(ownerId, projectId)).lean();
   if (!project) throw AppError.notFound('Project not found');
-  return toPublicProject(project);
+  return project;
+}
+
+/** @param {string} ownerId @param {string} projectId */
+export async function getProject(ownerId, projectId) {
+  return toPublicProject(await findOwnedProject(ownerId, projectId));
 }
 
 /**

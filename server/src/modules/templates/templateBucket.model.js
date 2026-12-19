@@ -16,6 +16,8 @@ const bucketSchema = new mongoose.Schema(
 );
 
 bucketSchema.index({ projectId: 1, clusterId: 1, bucketStart: 1 }, { unique: true });
+// Project-wide volume chart (overview) ranges over bucketStart without a clusterId.
+bucketSchema.index({ projectId: 1, bucketStart: 1 });
 // Spike job: "which buckets closed in the last few minutes?" across all projects.
 bucketSchema.index({ bucketStart: 1, count: 1 });
 bucketSchema.index({ expireAt: 1 }, { expireAfterSeconds: 0 });
