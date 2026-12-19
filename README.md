@@ -13,9 +13,9 @@ or an existing one explodes.
 
 **New here? Start with the [usage guide](docs/USAGE.md).**
 
-Further reading: [Algorithm](docs/ALGORITHM.md) · [Design decisions](docs/DECISIONS.md) ·
-[Known limitations](docs/KNOWN_LIMITATIONS.md) · [Architecture](docs/ARCHITECTURE.md) ·
-[API](docs/API.md)
+Further reading: [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md) ·
+[Design decisions](docs/DECISIONS.md) · [Bug log](docs/BUG_LOG.md) ·
+[Build notes per phase](docs/PHASE_NOTES.md)
 
 ---
 
@@ -37,7 +37,9 @@ Further reading: [Algorithm](docs/ALGORITHM.md) · [Design decisions](docs/DECIS
 multi-line joining (stack traces), deploy markers, alert webhooks, template rename / ignore /
 merge, compare windows, CSV export, rate limits and daily quota, benchmark and e2e smoke
 scripts, deployment. Later: team roles, live tail, CLI shipper, embedding-based merging,
-multi-instance scaling, SSO. Trade-offs of v1: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
+multi-instance scaling, SSO. The main trade-offs of v1 are a single server instance (see the
+concurrency model in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#concurrency-model)) and no
+database transactions ([docs/DECISIONS.md](docs/DECISIONS.md), D-020).
 
 ## 3. Technologies
 
@@ -118,11 +120,28 @@ curl -X POST http://localhost:4000/api/v1/ingest \
 
 ## 7. Screenshots / demo
 
-_To be added by the author_ (`docs/screenshots/`).
+**Sign in**
+
+![Sign-in page](docs/screenshots/login.png)
+
+**Project overview:** headline numbers, log volume and the largest templates. Variable parts
+of each template are shown as chips (`NUM`, `IP`, `*` …).
+
+![Project overview](docs/screenshots/project-overview.png)
+
+**Playground:** the 100-line sample ([docs/samples/playground-100.log](docs/samples/playground-100.log))
+mined into 12 templates, nothing stored.
+
+![Playground](docs/screenshots/playground.png)
+
+**API key, shown once** when a project is created or its key is rotated (key blacked out in
+this screenshot).
+
+![API key dialog](docs/screenshots/api-key-dialog.png)
 
 ## 8. AI development experience with Code0
 
-_To be written by the author._ Log: [docs/CODE0_LOG.md](docs/CODE0_LOG.md).
+_To be written by the author._
 
 ## 9. Specific Code0 tasks
 

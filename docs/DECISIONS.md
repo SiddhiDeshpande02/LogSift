@@ -39,11 +39,12 @@ Newest entries go at the bottom.
 - **Choice:** the service builds a dense 60-minute array (missing minutes = 0); `detectSpike`
   stays pure and assumes a dense series.
 
-## D-005 Multi-line joining heuristic
+## D-005 Multi-line joining heuristic (deferred to v2)
 
-- **Choice:** a line starting with whitespace, `at `, `Caused by:` or `...` is appended to
+- **Planned:** a line starting with whitespace, `at `, `Caused by:` or `...` is appended to
   the previous line in the same batch. Works for Java/Node/Python stack traces.
-- **Trade-off:** joining does not span batches (see KNOWN_LIMITATIONS.md).
+- **Trade-off:** joining would not span batches.
+- **Status:** not built in v1 (D-028); every line is currently its own event.
 
 ## D-006 Docker MongoDB for tests instead of mongodb-memory-server
 
@@ -140,7 +141,7 @@ Newest entries go at the bottom.
 
 ## D-020 Persistence order: templates → events → buckets → project stats
 
-- **Context:** without transactions (KNOWN_LIMITATIONS #2) a failure can stop a batch between
+- **Context:** MongoDB runs without a replica set, so there are no transactions: a failure can stop a batch between
   any two writes, and the client is expected to retry.
 - **Choice:** write templates first, so every event and bucket refers to a template that
   exists; then events (with deterministic ids when a `batchId` is given, so a retry cannot
@@ -210,4 +211,4 @@ Newest entries go at the bottom.
 
 - **Context:** the full plan (Phases 2–10) was larger than the time available.
 - **Choice:** v1 ships the complete core loop (mine → ingest → explore → detect → triage)
-  with tests; everything else is listed as v2 in the README and KNOWN_LIMITATIONS.
+  with tests; everything else is listed as v2 in the README roadmap.
