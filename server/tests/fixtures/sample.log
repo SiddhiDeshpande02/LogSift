@@ -1,0 +1,200 @@
+2026-12-19T10:00:00.601Z INFO user 4483 logged in from 10.218.171.45
+2026-12-19T10:00:02.026Z INFO user 2733 logged out after 2250 seconds
+2026-12-19T10:00:03.865Z WARN disk usage at 89% on volume /dev/sda4
+2026-12-19T10:00:05.245Z ERROR payment 438a907d-0904-02c8-02d7-c5700893a34b failed: card declined code=52
+2026-12-19T10:00:06.507Z INFO GET /api/orders/20419 returned 200 in 265ms
+2026-12-19T10:00:07.574Z INFO POST /api/checkout returned 400 in 1028ms
+2026-12-19T10:00:09.693Z DEBUG cache miss for key session:ae1f6f2101
+2026-12-19T10:00:10.860Z WARN connection pool exhausted, waiting 243ms for a free connection
+2026-12-19T10:00:12.611Z INFO completed job cleanup in 707ms with 3598 records
+2026-12-19T10:00:14.434Z WARN retrying request to 10.71.180.46:5682 attempt 4 of 5
+2026-12-19T10:00:15.120Z INFO order 99563 shipped to Pune via FedEx
+2026-12-19T10:00:16.933Z ERROR failed to parse config file /etc/app/cache.yaml: unexpected token at line 102
+2026-12-19T10:00:18.322Z WARN connection pool exhausted, waiting 366ms for a free connection
+2026-12-19T10:00:19.949Z ERROR payment dbfe6841-b5ce-17d2-f2bb-362a53ae5c62 failed: card declined code=52
+2026-12-19T10:00:21.009Z INFO GET /api/orders/73742 returned 304 in 789ms
+2026-12-19T10:00:22.708Z INFO order 60393 shipped to Berlin via DHL
+2026-12-19T10:00:24.705Z INFO user 7083 logged in from 10.74.70.86
+2026-12-19T10:00:25.720Z INFO user 9935 logged in from 10.146.253.42
+2026-12-19T10:00:27.560Z WARN disk usage at 85% on volume /dev/sda2
+2026-12-19T10:00:29.186Z INFO POST /api/checkout returned 201 in 517ms
+2026-12-19T10:00:30.327Z INFO order 49526 shipped to Pune via UPS
+2026-12-19T10:00:31.735Z WARN connection pool exhausted, waiting 166ms for a free connection
+2026-12-19T10:00:33.320Z ERROR payment a32b5150-9376-bec7-2d8d-e729c368f7dd failed: card declined code=45
+2026-12-19T10:00:34.569Z INFO user 1693 logged in from 10.129.173.194
+2026-12-19T10:00:36.815Z ERROR failed to parse config file /etc/app/cache.yaml: unexpected token at line 252
+2026-12-19T10:00:38.099Z INFO order 35108 shipped to Berlin via FedEx
+2026-12-19T10:00:39.349Z INFO completed job cleanup in 5637ms with 1646 records
+2026-12-19T10:00:40.651Z INFO order 36575 shipped to Paris via DHL
+2026-12-19T10:00:42.726Z WARN connection pool exhausted, waiting 479ms for a free connection
+2026-12-19T10:00:43.966Z INFO order 70748 shipped to Paris via DHL
+2026-12-19T10:00:45.047Z INFO user 2910 logged out after 1588 seconds
+2026-12-19T10:00:47.216Z DEBUG cache miss for key session:acc3a87771
+2026-12-19T10:00:48.331Z INFO POST /api/checkout returned 201 in 238ms
+2026-12-19T10:00:49.767Z DEBUG cache miss for key session:a88a6202f1
+2026-12-19T10:00:51.870Z INFO user 4304 logged in from 10.128.25.209
+2026-12-19T10:00:52.870Z INFO user 2297 logged in from 10.179.144.25
+2026-12-19T10:00:54.750Z ERROR failed to parse config file /etc/app/cache.yaml: unexpected token at line 239
+2026-12-19T10:00:56.304Z DEBUG cache miss for key session:a821104aa1
+2026-12-19T10:00:57.976Z DEBUG cache miss for key session:a0654d83f1
+2026-12-19T10:00:58.766Z ERROR failed to parse config file /etc/app/cache.yaml: unexpected token at line 259
+2026-12-19T10:01:00.684Z ERROR failed to parse config file /etc/app/cache.yaml: unexpected token at line 243
+2026-12-19T10:01:01.994Z ERROR payment c8a88ffc-4aad-6e5e-658d-9db24f74acbb failed: card declined code=12
+2026-12-19T10:01:03.902Z INFO order 54473 shipped to Berlin via DHL
+2026-12-19T10:01:05.393Z INFO POST /api/checkout returned 400 in 643ms
+2026-12-19T10:01:06.615Z INFO POST /api/checkout returned 400 in 786ms
+2026-12-19T10:01:07.667Z INFO user 976 logged in from 10.31.96.211
+2026-12-19T10:01:09.683Z INFO order 8475 shipped to Paris via DHL
+2026-12-19T10:01:10.769Z INFO completed job cleanup in 5639ms with 4545 records
+2026-12-19T10:01:12.345Z INFO order 9979 shipped to Pune via DHL
+2026-12-19T10:01:13.778Z INFO POST /api/checkout returned 201 in 1086ms
+2026-12-19T10:01:15.488Z DEBUG cache miss for key session:a91cbe1001
+2026-12-19T10:01:16.740Z INFO GET /api/orders/22993 returned 304 in 524ms
+2026-12-19T10:01:18.341Z INFO order 64914 shipped to Paris via FedEx
+2026-12-19T10:01:19.875Z WARN retrying request to 10.52.201.129:2242 attempt 1 of 5
+2026-12-19T10:01:21.431Z WARN retrying request to 10.222.202.126:9564 attempt 1 of 5
+2026-12-19T10:01:23.052Z INFO user 6746 logged out after 744 seconds
+2026-12-19T10:01:24.241Z WARN retrying request to 10.34.168.154:5998 attempt 1 of 5
+2026-12-19T10:01:26.021Z ERROR failed to parse config file /etc/app/auth.yaml: unexpected token at line 15
+2026-12-19T10:01:27.580Z ERROR failed to parse config file /etc/app/db.yaml: unexpected token at line 15
+2026-12-19T10:01:29.211Z ERROR payment c4d72a83-d12f-3789-7a2f-d538c77470d5 failed: card declined code=26
+2026-12-19T10:01:30.503Z ERROR payment 0a1ecac0-9878-7790-b0b2-5be49e709777 failed: card declined code=46
+2026-12-19T10:01:32.214Z INFO user 5951 logged out after 3405 seconds
+2026-12-19T10:01:33.479Z WARN retrying request to 10.2.233.16:5644 attempt 2 of 5
+2026-12-19T10:01:35.055Z INFO completed job rebuild-index in 7669ms with 3322 records
+2026-12-19T10:01:36.979Z ERROR failed to parse config file /etc/app/auth.yaml: unexpected token at line 244
+2026-12-19T10:01:38.311Z ERROR failed to parse config file /etc/app/db.yaml: unexpected token at line 27
+2026-12-19T10:01:39.034Z ERROR failed to parse config file /etc/app/cache.yaml: unexpected token at line 263
+2026-12-19T10:01:41.276Z INFO completed job send-emails in 7567ms with 2269 records
+2026-12-19T10:01:42.655Z ERROR failed to parse config file /etc/app/db.yaml: unexpected token at line 47
+2026-12-19T10:01:44.224Z INFO GET /api/orders/5040 returned 200 in 217ms
+2026-12-19T10:01:45.374Z WARN connection pool exhausted, waiting 320ms for a free connection
+2026-12-19T10:01:46.909Z ERROR failed to parse config file /etc/app/auth.yaml: unexpected token at line 222
+2026-12-19T10:01:48.684Z INFO user 8752 logged in from 10.65.151.229
+2026-12-19T10:01:49.881Z INFO POST /api/checkout returned 400 in 954ms
+2026-12-19T10:01:51.464Z ERROR payment 8f291ac6-9d69-2f2a-b98a-ec001e0080ba failed: card declined code=1
+2026-12-19T10:01:53.325Z INFO GET /api/orders/34569 returned 200 in 669ms
+2026-12-19T10:01:54.049Z WARN connection pool exhausted, waiting 315ms for a free connection
+2026-12-19T10:01:56.351Z WARN connection pool exhausted, waiting 292ms for a free connection
+2026-12-19T10:01:57.588Z INFO GET /api/orders/41122 returned 304 in 176ms
+2026-12-19T10:01:59.207Z INFO user 7326 logged out after 1015 seconds
+2026-12-19T10:02:00.943Z ERROR failed to parse config file /etc/app/cache.yaml: unexpected token at line 179
+2026-12-19T10:02:02.166Z INFO GET /api/orders/97884 returned 304 in 625ms
+2026-12-19T10:02:03.909Z INFO GET /api/orders/50848 returned 304 in 211ms
+2026-12-19T10:02:04.819Z INFO user 9826 logged out after 1821 seconds
+2026-12-19T10:02:06.021Z ERROR failed to parse config file /etc/app/cache.yaml: unexpected token at line 182
+2026-12-19T10:02:07.750Z ERROR failed to parse config file /etc/app/auth.yaml: unexpected token at line 68
+2026-12-19T10:02:09.306Z ERROR failed to parse config file /etc/app/cache.yaml: unexpected token at line 117
+2026-12-19T10:02:10.787Z WARN disk usage at 98% on volume /dev/sdb2
+2026-12-19T10:02:12.364Z DEBUG cache miss for key session:a729ea8e91
+2026-12-19T10:02:13.943Z INFO order 63090 shipped to Berlin via UPS
+2026-12-19T10:02:15.625Z WARN connection pool exhausted, waiting 207ms for a free connection
+2026-12-19T10:02:16.505Z WARN disk usage at 94% on volume /dev/sda2
+2026-12-19T10:02:18.125Z INFO user 6490 logged in from 10.71.11.117
+2026-12-19T10:02:19.636Z INFO completed job cleanup in 1944ms with 1394 records
+2026-12-19T10:02:21.340Z WARN connection pool exhausted, waiting 178ms for a free connection
+2026-12-19T10:02:22.967Z WARN connection pool exhausted, waiting 409ms for a free connection
+2026-12-19T10:02:24.199Z INFO user 3458 logged out after 3185 seconds
+2026-12-19T10:02:26.452Z INFO order 46578 shipped to Paris via UPS
+2026-12-19T10:02:27.752Z WARN connection pool exhausted, waiting 471ms for a free connection
+2026-12-19T10:02:28.876Z INFO GET /api/orders/16238 returned 304 in 517ms
+2026-12-19T10:02:30.034Z WARN disk usage at 97% on volume /dev/sda3
+2026-12-19T10:02:32.098Z DEBUG cache miss for key session:af8a8ee131
+2026-12-19T10:02:33.387Z ERROR failed to parse config file /etc/app/auth.yaml: unexpected token at line 161
+2026-12-19T10:02:34.824Z INFO POST /api/checkout returned 201 in 517ms
+2026-12-19T10:02:36.871Z WARN connection pool exhausted, waiting 442ms for a free connection
+2026-12-19T10:02:38.089Z WARN disk usage at 89% on volume /dev/sdb3
+2026-12-19T10:02:39.408Z DEBUG cache miss for key session:af36020151
+2026-12-19T10:02:41.026Z WARN retrying request to 10.115.97.254:7533 attempt 2 of 5
+2026-12-19T10:02:42.749Z INFO GET /api/orders/29152 returned 304 in 239ms
+2026-12-19T10:02:44.344Z INFO user 3779 logged out after 425 seconds
+2026-12-19T10:02:45.043Z ERROR failed to parse config file /etc/app/auth.yaml: unexpected token at line 173
+2026-12-19T10:02:47.119Z INFO user 8760 logged in from 10.48.215.56
+2026-12-19T10:02:48.451Z ERROR failed to parse config file /etc/app/cache.yaml: unexpected token at line 7
+2026-12-19T10:02:49.552Z INFO GET /api/orders/38282 returned 200 in 362ms
+2026-12-19T10:02:51.962Z INFO user 7656 logged in from 10.58.31.49
+2026-12-19T10:02:53.292Z INFO completed job cleanup in 7670ms with 4437 records
+2026-12-19T10:02:54.706Z WARN disk usage at 90% on volume /dev/sdb1
+2026-12-19T10:02:56.341Z INFO user 9080 logged in from 10.238.57.35
+2026-12-19T10:02:57.953Z INFO user 6716 logged in from 10.162.23.162
+2026-12-19T10:02:59.293Z INFO completed job send-emails in 7629ms with 1131 records
+2026-12-19T10:03:00.369Z DEBUG cache miss for key session:a14ef830c1
+2026-12-19T10:03:02.426Z INFO user 3371 logged in from 10.243.243.196
+2026-12-19T10:03:03.360Z INFO user 2823 logged out after 249 seconds
+2026-12-19T10:03:05.043Z WARN connection pool exhausted, waiting 302ms for a free connection
+2026-12-19T10:03:06.590Z WARN connection pool exhausted, waiting 36ms for a free connection
+2026-12-19T10:03:08.184Z INFO order 62395 shipped to Berlin via FedEx
+2026-12-19T10:03:09.425Z WARN disk usage at 82% on volume /dev/sdb1
+2026-12-19T10:03:11.106Z WARN disk usage at 92% on volume /dev/sdb2
+2026-12-19T10:03:12.352Z INFO GET /api/orders/42903 returned 304 in 74ms
+2026-12-19T10:03:14.149Z WARN connection pool exhausted, waiting 326ms for a free connection
+2026-12-19T10:03:15.854Z INFO order 48559 shipped to Austin via DHL
+2026-12-19T10:03:17.153Z INFO POST /api/checkout returned 201 in 308ms
+2026-12-19T10:03:18.922Z ERROR failed to parse config file /etc/app/cache.yaml: unexpected token at line 278
+2026-12-19T10:03:19.596Z INFO order 49660 shipped to Austin via DHL
+2026-12-19T10:03:21.798Z INFO POST /api/checkout returned 201 in 1091ms
+2026-12-19T10:03:23.457Z INFO GET /api/orders/6186 returned 304 in 667ms
+2026-12-19T10:03:24.296Z INFO POST /api/checkout returned 201 in 565ms
+2026-12-19T10:03:25.707Z ERROR payment 0b240c1b-875a-94cd-ba75-9f4664a53ac8 failed: card declined code=60
+2026-12-19T10:03:27.905Z INFO order 59482 shipped to Pune via UPS
+2026-12-19T10:03:28.752Z INFO order 6049 shipped to Pune via DHL
+2026-12-19T10:03:30.726Z INFO user 1684 logged out after 858 seconds
+2026-12-19T10:03:31.883Z WARN disk usage at 99% on volume /dev/sda3
+2026-12-19T10:03:33.810Z INFO order 26594 shipped to Austin via UPS
+2026-12-19T10:03:34.558Z ERROR payment bce749a4-ecaa-8e6f-d1eb-d31d69d65804 failed: card declined code=58
+2026-12-19T10:03:36.567Z ERROR failed to parse config file /etc/app/cache.yaml: unexpected token at line 59
+2026-12-19T10:03:38.377Z INFO user 2862 logged out after 1036 seconds
+2026-12-19T10:03:39.661Z ERROR failed to parse config file /etc/app/db.yaml: unexpected token at line 92
+2026-12-19T10:03:40.725Z WARN disk usage at 97% on volume /dev/sdb3
+2026-12-19T10:03:42.753Z INFO GET /api/orders/17516 returned 304 in 416ms
+2026-12-19T10:03:43.853Z WARN connection pool exhausted, waiting 247ms for a free connection
+2026-12-19T10:03:45.489Z INFO POST /api/checkout returned 400 in 341ms
+2026-12-19T10:03:47.310Z INFO completed job rebuild-index in 1237ms with 1653 records
+2026-12-19T10:03:48.873Z WARN disk usage at 81% on volume /dev/sdb4
+2026-12-19T10:03:49.529Z ERROR payment 71c73988-df20-dc81-43c7-249bbf7debd5 failed: card declined code=12
+2026-12-19T10:03:51.506Z INFO user 6222 logged in from 10.71.248.247
+2026-12-19T10:03:53.477Z INFO completed job send-emails in 7162ms with 350 records
+2026-12-19T10:03:54.516Z ERROR payment afcbcfcd-9e58-053b-3a3c-4023ff55eb35 failed: card declined code=11
+2026-12-19T10:03:56.398Z DEBUG cache miss for key session:abcdbb3461
+2026-12-19T10:03:57.959Z WARN disk usage at 83% on volume /dev/sdb4
+2026-12-19T10:03:59.407Z INFO GET /api/orders/94692 returned 304 in 167ms
+2026-12-19T10:04:00.508Z WARN disk usage at 97% on volume /dev/sda4
+2026-12-19T10:04:01.540Z INFO user 6161 logged in from 10.98.33.160
+2026-12-19T10:04:03.200Z INFO order 7645 shipped to Paris via DHL
+2026-12-19T10:04:05.438Z WARN disk usage at 97% on volume /dev/sda2
+2026-12-19T10:04:06.505Z ERROR payment 34b77f81-e8a1-28f5-3376-58717b20436e failed: card declined code=53
+2026-12-19T10:04:07.916Z WARN connection pool exhausted, waiting 319ms for a free connection
+2026-12-19T10:04:09.917Z WARN disk usage at 83% on volume /dev/sdb4
+2026-12-19T10:04:11.112Z DEBUG cache miss for key session:a5a9473571
+2026-12-19T10:04:12.495Z INFO user 3373 logged out after 861 seconds
+2026-12-19T10:04:13.819Z INFO GET /api/orders/24286 returned 304 in 40ms
+2026-12-19T10:04:15.824Z INFO POST /api/checkout returned 400 in 697ms
+2026-12-19T10:04:17.062Z INFO user 1265 logged out after 669 seconds
+2026-12-19T10:04:18.223Z WARN retrying request to 10.143.104.196:6145 attempt 2 of 5
+2026-12-19T10:04:20.121Z WARN retrying request to 10.99.61.175:9357 attempt 4 of 5
+2026-12-19T10:04:21.801Z WARN retrying request to 10.164.47.47:2098 attempt 4 of 5
+2026-12-19T10:04:22.983Z INFO completed job rebuild-index in 2618ms with 3026 records
+2026-12-19T10:04:24.314Z INFO order 41613 shipped to Austin via FedEx
+2026-12-19T10:04:25.512Z INFO completed job rebuild-index in 8272ms with 1170 records
+2026-12-19T10:04:27.054Z INFO user 4261 logged out after 1011 seconds
+2026-12-19T10:04:29.356Z INFO order 60454 shipped to Paris via FedEx
+2026-12-19T10:04:30.609Z INFO GET /api/orders/33162 returned 200 in 717ms
+2026-12-19T10:04:32.349Z INFO completed job send-emails in 1631ms with 511 records
+2026-12-19T10:04:33.214Z INFO POST /api/checkout returned 400 in 839ms
+2026-12-19T10:04:35.428Z WARN connection pool exhausted, waiting 319ms for a free connection
+2026-12-19T10:04:36.286Z INFO completed job send-emails in 495ms with 103 records
+2026-12-19T10:04:37.563Z WARN retrying request to 10.11.19.74:5411 attempt 2 of 5
+2026-12-19T10:04:39.739Z INFO user 9628 logged out after 1727 seconds
+2026-12-19T10:04:40.875Z INFO POST /api/checkout returned 201 in 1484ms
+2026-12-19T10:04:42.084Z DEBUG cache miss for key session:a2103bb631
+2026-12-19T10:04:44.254Z INFO GET /api/orders/11663 returned 200 in 400ms
+2026-12-19T10:04:45.404Z ERROR failed to parse config file /etc/app/db.yaml: unexpected token at line 31
+2026-12-19T10:04:47.082Z ERROR failed to parse config file /etc/app/auth.yaml: unexpected token at line 139
+2026-12-19T10:04:48.413Z INFO POST /api/checkout returned 201 in 1200ms
+2026-12-19T10:04:49.679Z INFO completed job cleanup in 8449ms with 3038 records
+2026-12-19T10:04:51.277Z INFO POST /api/checkout returned 400 in 335ms
+2026-12-19T10:04:53.163Z WARN disk usage at 98% on volume /dev/sda4
+2026-12-19T10:04:54.905Z WARN disk usage at 87% on volume /dev/sda2
+2026-12-19T10:04:56.010Z INFO GET /api/orders/97391 returned 304 in 409ms
+2026-12-19T10:04:57.151Z INFO user 942 logged in from 10.204.131.8
+2026-12-19T10:04:59.246Z WARN retrying request to 10.189.120.166:7578 attempt 4 of 5
