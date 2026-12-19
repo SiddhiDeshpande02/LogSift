@@ -1,0 +1,22 @@
+# Local infrastructure for LogSift. Only MongoDB runs in Docker;
+# the API and client run on the host with `npm run dev` (Phase 1+).
+# Integration tests use the same instance with a separate database.
+services:
+  mongo:
+    image: mongo:7
+    container_name: logsift-mongo
+    restart: unless-stopped
+    ports:
+      # Bound to localhost only: no auth is configured for local dev.
+      - '127.0.0.1:27017:27017'
+    volumes:
+      - logsift-mongo-data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  logsift-mongo-data:

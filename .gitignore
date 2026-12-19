@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Environment (keep the examples)
+.env
+.env.*
+!.env.example
+
+# Build and test output
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Local data (Docker volumes are named, but just in case)
+data/
+mongo-data/
+
+# Benchmark output
+server/scripts/*.out.json
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+{
+  "name": "@logsift/server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LogSift API: ingestion, template mining, anomaly detection.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {}
+}

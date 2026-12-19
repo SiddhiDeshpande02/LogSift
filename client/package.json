@@ -1,0 +1,11 @@
+{
+  "name": "@logsift/client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LogSift web UI (React + Vite).",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {}
+}

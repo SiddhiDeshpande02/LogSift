@@ -1,0 +1,31 @@
+{
+  "name": "logsift",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turns millions of raw log lines into a few hundred patterns and flags new or spiking ones.",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test --workspaces --if-present",
+    "db:up": "docker compose up -d mongo",
+    "db:down": "docker compose stop mongo",
+    "db:logs": "docker compose logs -f mongo"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3"
+  }
+}
