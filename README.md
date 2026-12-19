@@ -21,17 +21,17 @@ Further reading: [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md) ·
 
 ## 2. Features
 
-| ID       | Feature                                                                 | v1 |
-| -------- | ----------------------------------------------------------------------- | -- |
-| F8       | Accounts, projects, per-project API keys (hashed, shown once)           | ✅ |
-| F2       | Token-preserving masking and PII redaction                              | ✅ |
-| F3       | Template mining engine (Drain-style parse tree, own implementation)     | ✅ |
-| F9       | Playground: paste logs, see templates, nothing stored                   | ✅ |
-| F1       | Ingestion: JSON and text/plain, idempotent batches                      | ✅ |
-| F7       | Per-project retention via TTL                                           | ✅ |
-| F4, F5   | Template explorer (search, filter, sort) and detail (chart, raw events) | ✅ |
-| F16      | Project overview: volume, compression, error rate, top templates        | ✅ |
-| F10, F12 | New-pattern and spike detection, anomaly inbox (acknowledge / resolve)  | ✅ |
+| ID       | Feature                                                                 | v1  |
+| -------- | ----------------------------------------------------------------------- | --- |
+| F8       | Accounts, projects, per-project API keys (hashed, shown once)           | ✅  |
+| F2       | Token-preserving masking and PII redaction                              | ✅  |
+| F3       | Template mining engine (Drain-style parse tree, own implementation)     | ✅  |
+| F9       | Playground: paste logs, see templates, nothing stored                   | ✅  |
+| F1       | Ingestion: JSON and text/plain, idempotent batches                      | ✅  |
+| F7       | Per-project retention via TTL                                           | ✅  |
+| F4, F5   | Template explorer (search, filter, sort) and detail (chart, raw events) | ✅  |
+| F16      | Project overview: volume, compression, error rate, top templates        | ✅  |
+| F10, F12 | New-pattern and spike detection, anomaly inbox (acknowledge / resolve)  | ✅  |
 
 **Roadmap (v2):** event search across templates, parameter distributions, file upload,
 multi-line joining (stack traces), deploy markers, alert webhooks, template rename / ignore /
@@ -59,8 +59,8 @@ flowchart LR
   API --> DB[(MongoDB 7)]
 ```
 
-| Path                       | Purpose                                                    |
-| -------------------------- | ---------------------------------------------------------- |
+| Path                     | Purpose                                                    |
+| ------------------------ | ---------------------------------------------------------- |
 | `server/src/core/`       | Pure algorithms: tokenize, mask, parse tree, spike EWMA    |
 | `server/src/modules/`    | auth, projects, mine, ingest, templates, events, anomalies |
 | `server/src/middleware/` | request id, JWT / API-key auth, validation, errors         |
@@ -98,17 +98,17 @@ Sign in at http://localhost:5173 as `demo@logsift.local` / `demo-password`. The 
 with a burst of one error pattern and a brand-new pattern; within about a minute both appear
 in **Anomalies** (the spike job runs every 60 s). `npm run seed -- --lines 100000` seeds more.
 
-| Task                         | Command                                        |
-| ---------------------------- | ---------------------------------------------- |
-| Start / stop MongoDB         | `npm run db:up` / `npm run db:down`        |
+| Task                         | Command                                      |
+| ---------------------------- | -------------------------------------------- |
+| Start / stop MongoDB         | `npm run db:up` / `npm run db:down`          |
 | API dev server               | `npm run dev` (http://localhost:4000)        |
 | Client dev server            | `npm run dev:client` (http://localhost:5173) |
 | Seed demo data (API running) | `npm run seed`                               |
 | All tests (needs MongoDB)    | `npm test`                                   |
 | Server tests with coverage   | `npm run test:coverage`                      |
 | Client tests only            | `npm test -w client`                         |
-| Production build of the UI   | `npm run build` (→ `client/dist`)         |
-| Lint / format check          | `npm run lint` / `npm run format:check`    |
+| Production build of the UI   | `npm run build` (→ `client/dist`)            |
+| Lint / format check          | `npm run lint` / `npm run format:check`      |
 
 Send your own logs with the project's API key (Settings shows a ready-to-run command):
 
