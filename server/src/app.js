@@ -8,6 +8,7 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { requestId } from './middleware/requestId.js';
 import { authRouter } from './modules/auth/auth.routes.js';
 import { healthRouter } from './modules/health/health.routes.js';
+import { ingestRouter } from './modules/ingest/ingest.routes.js';
 import { mineRouter } from './modules/mine/mine.routes.js';
 import { projectsRouter } from './modules/projects/projects.routes.js';
 
@@ -36,6 +37,8 @@ export function createApp() {
       },
     }),
   );
+  // Ingest parses its own (larger, 5 MB) bodies, so it is mounted before the 1 MB parser.
+  app.use('/api/v1', ingestRouter);
   app.use(express.json({ limit: '1mb' }));
 
   app.use(healthRouter);

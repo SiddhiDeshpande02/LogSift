@@ -29,7 +29,14 @@ const projectSchema = new mongoose.Schema(
     apiKeyHash: { type: String, required: true },
     apiKeyPrefix: { type: String, required: true },
     settings: { type: settingsSchema, default: () => ({}) },
-    dailyQuota: { type: Number, default: 5_000_000 },
+    // Enforcement is a v2 feature; the field exists now so v2 needs no migration.
+    dailyQuota: { type: Number, default: 1_000_000 },
+    // Maintained at ingest; used for the overview and the new-pattern warm-up rule.
+    stats: {
+      totalLines: { type: Number, default: 0 },
+      firstEventAt: { type: Date, default: null },
+      lastEventAt: { type: Date, default: null },
+    },
   },
   { timestamps: true },
 );
@@ -50,6 +57,7 @@ export function toPublicProject(project) {
     apiKeyPrefix: project.apiKeyPrefix,
     settings: project.settings,
     dailyQuota: project.dailyQuota,
+    stats: project.stats ?? { totalLines: 0, firstEventAt: null, lastEventAt: null },
     createdAt: project.createdAt,
     updatedAt: project.updatedAt,
   };

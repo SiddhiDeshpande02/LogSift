@@ -17,7 +17,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "dev": "npm run dev -w server",
-    "seed": "npm run seed -w server",
+    "seed": "npm run seed -w server --",
     "test": "npm run test --workspaces --if-present",
     "test:coverage": "npm run test:coverage --workspaces --if-present",
     "db:up": "docker compose up -d mongo",
