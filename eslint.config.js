@@ -59,5 +59,12 @@ export default [
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    // JSX markup is long but flat; components get more room (see docs/DECISIONS.md D-021).
+    files: ['client/**/*.jsx'],
+    rules: {
+      'max-lines-per-function': ['warn', { max: 60, skipBlankLines: true, skipComments: true }],
+    },
+  },
   prettier,
 ];
