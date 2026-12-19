@@ -94,7 +94,8 @@ sequenceDiagram
 - **Miner cache.** One `TemplateMiner` per project in a `Map`, keyed with the mining
   settings; a settings change rebuilds it. A tree idle for 30 minutes is evicted by a timer
   and rebuilt lazily from its `Template` documents on the next batch.
-- **Single instance.** Both structures are process-local (KNOWN_LIMITATIONS #1).
+- **Single instance.** Both structures are process-local, so v1 runs as one server process.
+  Scaling out would need sticky routing by project or a shared store for the trees.
 
 ## Anomaly detection
 

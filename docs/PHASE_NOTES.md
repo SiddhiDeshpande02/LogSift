@@ -17,8 +17,9 @@ One section per phase: scope, what was built, how it was verified, open items.
 - `.env.example` (server) and `client/.env.example`.
 - `docker-compose.yml` with MongoDB 7 bound to localhost, with a health check.
 - GitHub Actions workflow: Node 20/22 matrix, MongoDB service, lint → format → test.
-- Docs: PLAN, ARCHITECTURE, API, DECISIONS, KNOWN_LIMITATIONS, ALGORITHM outline,
-  BUG_LOG, CODE0_LOG, this file; README at the root.
+- Docs: PLAN, ARCHITECTURE, API, DECISIONS, BUG_LOG, this file; README at the root.
+  (KNOWN_LIMITATIONS, an ALGORITHM outline and CODE0_LOG were also started here and later
+  removed.)
 
 **Verified**
 
@@ -74,7 +75,7 @@ API keys.
 ## Scope change: v1
 
 After Phase 1 the plan was trimmed to a v1 that delivers the full core loop (D-028). The
-Phase 2–10 items left out are listed in the README roadmap and in KNOWN_LIMITATIONS. Phases
+Phase 2–10 items left out are listed in the README roadmap. Phases
 below are numbered as in PLAN.md; Phase 6 was built before Phase 5 so the UI could show real
 anomalies.
 
@@ -140,3 +141,12 @@ One API client with a single error type; TanStack Query with 10 s polling on liv
 
 **Not verified by automation:** visual layout and click-through in a real browser (left for
 the author's review).
+
+## Phase 10: Documentation
+
+**Built:** API reference for every v1 endpoint, architecture flows (ingest, concurrency,
+anomaly detection, web client), decisions D-020 to D-028, bug log, usage guide
+([USAGE.md](USAGE.md)), a 100-line sample log for the playground, screenshots in the README.
+
+**Verified:** a fresh local `git clone` contains the test fixtures (bug #4) and no `.env`;
+no API key or secret appears in tracked files or history; the API-key screenshot is redacted.

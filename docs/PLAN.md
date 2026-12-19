@@ -1,7 +1,11 @@
 # LogSift: Build Plan
 
-This is the source-of-truth plan for the v1 build. Amendments agreed before coding
-are marked **[Amended]** and justified in [DECISIONS.md](DECISIONS.md).
+This is the original build plan. Amendments agreed before coding are marked **[Amended]**
+and justified in [DECISIONS.md](DECISIONS.md).
+
+> **Historical document.** After Phase 1 the scope was trimmed to v1 (D-028): Phase 7–9
+> features, the bench and e2e scripts and several endpoints listed below were deferred to v2.
+> What was actually built is in [PHASE_NOTES.md](PHASE_NOTES.md) and the README.
 
 ---
 
@@ -51,10 +55,10 @@ tells a team which patterns are new and which are spiking.
 | Technical skills and implementation (25%) | Own Drain-style algorithm, per-project concurrency control, pre-aggregated time buckets, TTL retention, anomaly detection |
 | Code quality and maintainability (20%)    | Layered modules, pure core with no framework imports, Zod validation at every boundary, ESLint and Prettier, CI           |
 | Problem-solving (15%)                     | docs/DECISIONS.md with trade-offs, docs/BUG_LOG.md with real bugs and fixes                                               |
-| AI tool usage (15%)                       | docs/CODE0_LOG.md: prompt, output, what changed, how it was verified, outcome                                             |
+| AI tool usage (15%)                       | README sections 8–9: how Code0 was used, with concrete tasks                                                              |
 | Functionality and testing (10%)           | Unit tests on the core, integration tests on every API, an end-to-end smoke script, coverage thresholds                   |
 | GitHub and documentation (10%)            | Branch per phase, Conventional Commits, README with all nine required items, diagram, screenshots                         |
-| Independent understanding (5%)            | docs/ALGORITHM.md in the author's own words, pure functions traceable by hand                                             |
+| Independent understanding (5%)            | The author explaining the algorithm in their own words; pure functions traceable by hand                                  |
 
 ---
 
@@ -92,8 +96,8 @@ logsift/
   server/tests/{unit,integration,fixtures}/
   server/scripts/{seed.js, bench.js, e2e-smoke.js}
   client/src/{api,components,pages,hooks,lib}/
-  docs/{PLAN.md, ALGORITHM.md, ARCHITECTURE.md, API.md, DECISIONS.md, BUG_LOG.md,
-        CODE0_LOG.md, PHASE_NOTES.md, KNOWN_LIMITATIONS.md, screenshots/}
+  docs/{PLAN.md, ARCHITECTURE.md, API.md, DECISIONS.md, BUG_LOG.md, PHASE_NOTES.md,
+        USAGE.md, samples/, screenshots/}
   README.md, docker-compose.yml, .env.example, .github/workflows/ci.yml
 ```
 
@@ -195,7 +199,7 @@ minRatio 3, alpha 0.3})`. Exponentially weighted mean and variance over the prev
 - **Health:** `GET /health` and `GET /ready`.
 
 **[Amended]** The client stores the JWT as a Bearer token in `localStorage` for v1
-(listed in KNOWN_LIMITATIONS.md).
+(see D-010).
 
 ---
 
@@ -204,8 +208,10 @@ minRatio 3, alpha 0.3})`. Exponentially weighted mean and variance over the prev
 In this order: 1 project name and description; 2 features; 3 technologies; 4 architecture
 (diagram and module map); 5 setup and installation; 6 how to run (app, tests, seed);
 7 screenshots or demo link; 8 AI development experience with Code0; 9 the 3–5 specific
-Code0 tasks. Also link docs/ALGORITHM.md, DECISIONS.md and KNOWN_LIMITATIONS.md.
+Code0 tasks. Also link the architecture, API and decisions documents.
 
 ## 8. Known limitations (stated openly)
 
-See [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+The v1 trade-offs (single instance, no transactions, JWT in `localStorage`) are recorded in
+[ARCHITECTURE.md](ARCHITECTURE.md#concurrency-model) and [DECISIONS.md](DECISIONS.md)
+(D-010, D-020); deferred features are in the README roadmap.
