@@ -4,8 +4,8 @@ import { getTimeline, toPublicTemplate } from './templates.service.js';
 const DAY = 24 * 60 * 60 * 1000;
 
 /** Extra overview fields contributed by other modules (Phase 6 adds open anomalies). */
-const contributors = [];
-export const addOverviewContributor = (fn) => contributors.push(fn);
+const contributors = new Set();
+export const addOverviewContributor = (fn) => contributors.add(fn);
 
 /** Total error + fatal lines across the project's templates. */
 async function countErrorLines(projectId) {
@@ -40,7 +40,10 @@ export async function getOverview(project, rangeName, now = Date.now()) {
     getTimeline(projectId, null, rangeName, now),
     Template.find({ projectId }).sort({ count: -1, _id: -1 }).limit(10).lean(),
   ]);
-  const extra = Object.assign({}, ...(await Promise.all(contributors.map((fn) => fn(project)))));
+  const extra = Object.assign(
+    {},
+    ...(await Promise.all([...contributors].map((fn) => fn(project)))),
+  );
   return {
     totals: {
       lines,

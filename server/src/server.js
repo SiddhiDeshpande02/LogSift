@@ -18,13 +18,14 @@ function loadConfigOrExit() {
 }
 
 /**
- * Close the HTTP server and the database, then exit. A timer forces exit if a connection
- * refuses to close.
+ * Stop background jobs, close the HTTP server and the database, then exit. A timer forces
+ * exit if a connection refuses to close.
  */
-function registerShutdown(server, logger, disconnectDb) {
+function registerShutdown(server, logger, disconnectDb, stopJobs) {
   const shutdown = (signal) => {
     logger.info({ signal }, 'shutting down');
     setTimeout(() => process.exit(1), SHUTDOWN_TIMEOUT_MS).unref();
+    stopJobs.forEach((stop) => stop());
     server.close(async () => {
       await disconnectDb();
       process.exit(0);
@@ -39,6 +40,8 @@ async function main() {
   const { logger } = await import('./config/logger.js');
   const { connectDb, disconnectDb } = await import('./config/db.js');
   const { createApp } = await import('./app.js');
+  const { startSpikeJob } = await import('./jobs/spikeJob.js');
+  const { startMinerEviction } = await import('./modules/ingest/minerRegistry.js');
 
   try {
     await connectDb(config.mongoUri);
@@ -53,7 +56,8 @@ async function main() {
   const server = createApp().listen(config.port, () => {
     logger.info({ port: config.port, env: config.nodeEnv }, 'LogSift API listening');
   });
-  registerShutdown(server, logger, disconnectDb);
+  const stopJobs = [startSpikeJob({ logger }), startMinerEviction()];
+  registerShutdown(server, logger, disconnectDb, stopJobs);
 }
 
 main();

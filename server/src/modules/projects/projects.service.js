@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { AppError } from '../../lib/AppError.js';
+import { Anomaly } from '../anomalies/anomaly.model.js';
 import { LogEvent } from '../events/logEvent.model.js';
 import { IngestBatch } from '../ingest/ingestBatch.model.js';
 import { evictMiner } from '../ingest/minerRegistry.js';
@@ -9,7 +10,7 @@ import { API_KEY_PATTERN, generateApiKey, hashApiKey } from './apiKey.js';
 import { Project, toPublicProject } from './project.model.js';
 
 /** Collections holding per-project data, removed when a project is deleted. */
-const PROJECT_DATA = [Template, TemplateBucket, LogEvent, IngestBatch];
+const PROJECT_DATA = [Template, TemplateBucket, LogEvent, IngestBatch, Anomaly];
 
 /**
  * Filter that matches a project only if it belongs to the owner. A malformed id or another
