@@ -1,7 +1,15 @@
 import mongoose from 'mongoose';
 import { AppError } from '../../lib/AppError.js';
+import { LogEvent } from '../events/logEvent.model.js';
+import { IngestBatch } from '../ingest/ingestBatch.model.js';
+import { evictMiner } from '../ingest/minerRegistry.js';
+import { Template } from '../templates/template.model.js';
+import { TemplateBucket } from '../templates/templateBucket.model.js';
 import { API_KEY_PATTERN, generateApiKey, hashApiKey } from './apiKey.js';
 import { Project, toPublicProject } from './project.model.js';
+
+/** Collections holding per-project data, removed when a project is deleted. */
+const PROJECT_DATA = [Template, TemplateBucket, LogEvent, IngestBatch];
 
 /**
  * Filter that matches a project only if it belongs to the owner. A malformed id or another
@@ -71,6 +79,11 @@ export async function updateProject(ownerId, projectId, { name, settings }) {
 export async function deleteProject(ownerId, projectId) {
   const { deletedCount } = await Project.deleteOne(ownedFilter(ownerId, projectId));
   if (deletedCount === 0) throw AppError.notFound('Project not found');
+  evictMiner(projectId);
+  // No transactions (single-node MongoDB): if this fails half-way, the orphans are
+  // unreachable through the API and expire through their TTL indexes.
+  const owned = { projectId: new mongoose.Types.ObjectId(projectId) };
+  await Promise.all(PROJECT_DATA.map((model) => model.deleteMany(owned)));
 }
 
 /**
