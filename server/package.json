@@ -8,5 +8,27 @@
   "engines": {
     "node": ">=20.19"
   },
-  "scripts": {}
+  "scripts": {
+    "dev": "node --watch --env-file=../.env src/server.js",
+    "start": "node src/server.js",
+    "seed": "node --env-file=../.env scripts/seed.js",
+    "test": "cross-env \"NODE_OPTIONS=--experimental-vm-modules --disable-warning=ExperimentalWarning\" jest",
+    "test:coverage": "cross-env \"NODE_OPTIONS=--experimental-vm-modules --disable-warning=ExperimentalWarning\" jest --coverage"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^4.22.3",
+    "helmet": "^8.3.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.15",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
+  }
 }

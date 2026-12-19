@@ -85,3 +85,55 @@ Newest entries go at the bottom.
 - **Choice:** `engines >=20.19`, CI on Node 20 and 22, so only APIs available in Node 20 are
   used. 20.19 (not 20.0) because ESLint 10 requires it, and it also gives `--env-file`.
   ESLint 9 was tried first but is no longer supported upstream.
+
+## D-013 Split `app.js` (build) from `server.js` (run)
+
+- **Context:** tests need the full middleware stack without opening a port or a real
+  database connection.
+- **Choice:** `createApp()` in `app.js` only assembles Express. `server.js` validates the
+  environment, connects MongoDB, calls `listen()` and handles SIGINT/SIGTERM. Supertest
+  imports `createApp()` directly and binds an ephemeral port per request.
+- **Detail:** `server.js` validates the environment _before_ importing the logger and app
+  (dynamic `import()`), because those modules read the config when they load. Otherwise a
+  bad `.env` would crash with a stack trace instead of the clear message.
+
+## D-014 `server/src/lib/` and `modules/health/` (additions to the Section 3 tree)
+
+- `AppError` and `asyncHandler` are used by services and middleware alike, so they fit
+  neither `middleware/` nor `core/` (which is reserved for the pure algorithms).
+- Health endpoints get their own module, so `app.js` stays a list of mounts.
+
+## D-015 `/health` vs `/ready`
+
+- `/health` (liveness) never touches MongoDB: a DB outage should not make an orchestrator
+  restart a healthy process. `/ready` (readiness) pings MongoDB with a 2-second timeout and
+  returns 503 when it is down, so traffic is drained until it is back.
+
+## D-016 Validation ranges for project settings
+
+- `similarity 0.1–1`, `depth 3–8`, `maxChildren 10–1000`, `retentionDays 1–90`,
+  `maskRules ≤ 20`, each regex must compile. These are guard rails against nonsense or
+  abusive values, not tuning advice. Unknown keys are rejected (`.strict()`), so a typo like
+  `similarty` fails loudly instead of being ignored.
+
+## D-017 Authentication details
+
+- JWT HS256, `sub` = user id, 1-hour lifetime; verification pins `algorithms: ['HS256']`.
+- Unknown email and wrong password return the same 401, and the unknown-email path still
+  runs a bcrypt compare against a dummy hash, so response time does not reveal whether an
+  account exists.
+- Password length is capped at 72 characters because bcrypt ignores everything after 72 bytes.
+- A malformed project id returns the same 404 as another user's project.
+
+## D-018 Phase 1 dependency versions
+
+- Express 4 and Mongoose 8 as specified (newer majors exist, but the spec is followed).
+- `helmet@8`, not 9: helmet 9 requires Node 22, and the project targets Node 20.
+- `cross-env` (dev): Jest's ESM mode needs `NODE_OPTIONS`, and `VAR=x cmd` syntax does not
+  work in npm scripts on Windows.
+- Test DBs: each Jest worker uses `<MONGO_URI_TEST>_<workerId>` and drops it afterwards; the
+  test setup always overrides `MONGO_URI`, so tests can never touch the development database.
+
+## D-019 Env variable renamed `MONGO_URL` → `MONGO_URI`
+
+- Matches the Phase 0 plan text and Mongoose's own terminology.

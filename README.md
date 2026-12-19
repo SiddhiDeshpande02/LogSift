@@ -8,7 +8,7 @@ expensive and heavy to set up. LogSift mines log templates with its own Drain-st
 so 5 million lines become ~143 patterns, and it raises an anomaly when a new pattern appears
 or an existing one explodes.
 
-> Status: **Phase 0, repository skeleton.** See [docs/PLAN.md](docs/PLAN.md) for the phase map
+> Status: **Phase 1, auth and projects.** See [docs/PLAN.md](docs/PLAN.md) for the phase map
 > and [docs/PHASE_NOTES.md](docs/PHASE_NOTES.md) for progress.
 
 Further reading: [Algorithm](docs/ALGORITHM.md) · [Design decisions](docs/DECISIONS.md) ·
@@ -21,7 +21,7 @@ Further reading: [Algorithm](docs/ALGORITHM.md) · [Design decisions](docs/DECIS
 
 | ID           | Feature                                                          | Status |
 | ------------ | ---------------------------------------------------------------- | ------ |
-| F8           | Accounts, projects, per-project API keys                         | ⏳     |
+| F8           | Accounts, projects, per-project API keys                         | ✅     |
 | F2           | Token-preserving masking and PII redaction                       | ⏳     |
 | F3           | Template mining engine (Drain-style parse tree)                  | ⏳     |
 | F9           | Playground: paste logs, see templates, nothing stored            | ⏳     |
@@ -85,9 +85,10 @@ npm run db:up                    # MongoDB 7 on 127.0.0.1:27017
 | Stop MongoDB          | `npm run db:down`                       |
 | Lint / format check   | `npm run lint` / `npm run format:check` |
 | Tests (needs MongoDB) | `npm test`                              |
-| API dev server        | _Phase 1_                               |
+| Tests with coverage   | `npm run test:coverage`                 |
+| API dev server        | `npm run dev` (http://localhost:4000)   |
+| Seed demo data        | `npm run seed`                          |
 | Client dev server     | _Phase 5_                               |
-| Seed demo data        | _Phase 3_                               |
 
 ## 7. Screenshots / demo
 
