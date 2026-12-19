@@ -11,6 +11,8 @@ or an existing one explodes.
 > Status: **v1 complete**: mining, ingestion, explorer, anomaly detection and web UI. See
 > [docs/PHASE_NOTES.md](docs/PHASE_NOTES.md) for what was built and verified in each phase.
 
+**New here? Start with the [usage guide](docs/USAGE.md).**
+
 Further reading: [Algorithm](docs/ALGORITHM.md) · [Design decisions](docs/DECISIONS.md) ·
 [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [API](docs/API.md)
@@ -111,7 +113,7 @@ Send your own logs with the project's API key (Settings shows a ready-to-run com
 ```bash
 curl -X POST http://localhost:4000/api/v1/ingest \
   -H "X-API-Key: <your key>" -H "Content-Type: text/plain" \
-  --data-binary @server/tests/fixtures/sample.log
+  --data-binary @docs/samples/playground-100.log
 ```
 
 ## 7. Screenshots / demo

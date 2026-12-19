@@ -1,0 +1,100 @@
+2026-12-19T10:00:02.967Z WARN disk usage at 96% on /dev/sdb1
+2026-12-19T10:00:05.837Z INFO worker billing-3 started pid=8974
+2026-12-19T10:00:06.305Z WARN slow query took 2579ms: SELECT * FROM carts WHERE id = 46515
+2026-12-19T10:00:08.690Z INFO order 67916 shipped to Lagos via UPS
+2026-12-19T10:00:09.248Z INFO user 4571 logged in from 10.231.87.180
+2026-12-19T10:00:10.870Z ERROR payment 1187f0fe-9987-4833-a15f-a3b4be418ca3 failed: card declined
+2026-12-19T10:00:13.209Z INFO user 9393 logged in from 10.8.62.46
+2026-12-19T10:00:14.673Z INFO sent password reset email to bob@example.com
+2026-12-19T10:00:17.028Z INFO sent password reset email to bob@example.com
+2026-12-19T10:00:17.385Z DEBUG cache hit for key session:350d0d1b3c56 in 5ms
+2026-12-19T10:00:18.780Z INFO user 6926 logged in from 192.171.105.80
+2026-12-19T10:00:20.673Z DEBUG cache hit for key session:ce601e89eddd in 1ms
+2026-12-19T10:00:21.977Z INFO GET /api/products/2002 200 192ms
+2026-12-19T10:00:24.076Z ERROR db timeout after 3456ms on shard 14
+2026-12-19T10:00:26.165Z INFO GET /api/products/3322 200 329ms
+2026-12-19T10:00:27.948Z INFO GET /api/products/1537 200 71ms
+2026-12-19T10:00:28.199Z DEBUG cache hit for key session:2b12a2202db5 in 4ms
+2026-12-19T10:00:30.323Z INFO user 3812 logged in from 172.211.170.104
+2026-12-19T10:00:30.537Z INFO user 450 logged in from 10.90.133.46
+2026-12-19T10:00:32.827Z INFO worker search-2 started pid=7003
+2026-12-19T10:00:33.806Z WARN slow query took 1550ms: SELECT * FROM carts WHERE id = 16310
+2026-12-19T10:00:35.802Z INFO order 86717 shipped to Berlin via FedEx
+2026-12-19T10:00:36.351Z ERROR db timeout after 3796ms on shard 2
+2026-12-19T10:00:39.275Z ERROR payment 8b49bf11-8453-4924-a963-771abd0ddba6 failed: card declined
+2026-12-19T10:00:39.752Z ERROR db timeout after 4620ms on shard 10
+2026-12-19T10:00:42.681Z WARN slow query took 1135ms: SELECT * FROM users WHERE id = 43179
+2026-12-19T10:00:45.526Z WARN disk usage at 96% on /dev/sdb1
+2026-12-19T10:00:47.517Z ERROR payment f02a1e4a-8a83-43a9-a9bb-ef2e2f2d6404 failed: card declined
+2026-12-19T10:00:49.227Z INFO user 9325 logged in from 10.88.79.106
+2026-12-19T10:00:50.291Z INFO user 562 logged in from 172.66.186.195
+2026-12-19T10:00:53.022Z FATAL out of memory in process 13685 (heap 1944MB)
+2026-12-19T10:00:54.006Z ERROR payment 3d24f46d-a59f-43a2-ac90-d12de1f5a955 failed: card declined
+2026-12-19T10:00:55.474Z ERROR payment 2ec0953b-5acd-4aef-a7e2-05561c7ddce0 failed: card declined
+2026-12-19T10:00:56.607Z INFO order 95509 shipped to Lagos via DHL
+2026-12-19T10:00:59.288Z INFO user 4685 logged in from 172.106.2.164
+2026-12-19T10:01:01.495Z INFO user 3990 logged in from 192.195.221.30
+2026-12-19T10:01:02.856Z ERROR db timeout after 3291ms on shard 14
+2026-12-19T10:01:03.884Z INFO order 17606 shipped to Lagos via FedEx
+2026-12-19T10:01:06.417Z INFO order 70788 shipped to Pune via UPS
+2026-12-19T10:01:07.500Z INFO GET /api/products/4571 304 386ms
+2026-12-19T10:01:09.605Z INFO worker billing-1 started pid=22736
+2026-12-19T10:01:10.108Z INFO GET /api/products/2997 304 399ms
+2026-12-19T10:01:11.415Z INFO GET /api/products/257 304 321ms
+2026-12-19T10:01:12.510Z DEBUG cache hit for key session:fd96822f464e in 9ms
+2026-12-19T10:01:14.657Z INFO user 6202 logged in from 172.134.217.91
+2026-12-19T10:01:15.428Z INFO order 51164 shipped to Pune via UPS
+2026-12-19T10:01:16.844Z WARN disk usage at 82% on /dev/sda2
+2026-12-19T10:01:17.881Z INFO user 2368 logged in from 10.48.215.1
+2026-12-19T10:01:18.713Z ERROR payment e6d7cc4e-dc8a-48ec-add4-242ee28073ad failed: card declined
+2026-12-19T10:01:21.065Z INFO sent password reset email to emma@example.com
+2026-12-19T10:01:21.372Z INFO worker email-1 started pid=59000
+2026-12-19T10:01:23.687Z WARN disk usage at 87% on /dev/sdc3
+2026-12-19T10:01:25.472Z INFO user 3498 logged in from 192.2.220.193
+2026-12-19T10:01:27.839Z WARN disk usage at 96% on /dev/sdb2
+2026-12-19T10:01:29.710Z INFO GET /api/products/3526 200 303ms
+2026-12-19T10:01:32.580Z DEBUG cache hit for key session:cced3a5f8f15 in 9ms
+2026-12-19T10:01:33.694Z INFO user 6436 logged in from 10.51.217.106
+2026-12-19T10:01:36.598Z WARN disk usage at 92% on /dev/sda2
+2026-12-19T10:01:37.512Z WARN disk usage at 89% on /dev/sdc1
+2026-12-19T10:01:38.921Z INFO order 29541 shipped to Pune via FedEx
+2026-12-19T10:01:40.863Z INFO order 64900 shipped to Lagos via UPS
+2026-12-19T10:01:43.572Z FATAL out of memory in process 7454 (heap 1922MB)
+2026-12-19T10:01:45.670Z ERROR db timeout after 4012ms on shard 13
+2026-12-19T10:01:47.425Z INFO user 5092 logged in from 172.150.204.88
+2026-12-19T10:01:49.362Z INFO GET /api/products/3626 200 150ms
+2026-12-19T10:01:50.362Z INFO user 7429 logged in from 172.70.53.120
+2026-12-19T10:01:50.790Z ERROR card 4111111111111111 rejected for customer chen
+2026-12-19T10:01:51.268Z INFO order 26043 shipped to Austin via FedEx
+2026-12-19T10:01:52.761Z INFO user 9451 logged in from 10.199.142.71
+2026-12-19T10:01:54.105Z DEBUG cache hit for key session:c58e68b9b822 in 9ms
+2026-12-19T10:01:54.702Z WARN disk usage at 93% on /dev/sdb3
+2026-12-19T10:01:56.790Z INFO GET /api/products/316 200 55ms
+2026-12-19T10:01:58.505Z ERROR db timeout after 3125ms on shard 15
+2026-12-19T10:01:59.985Z ERROR payment 480ac3d3-de44-4af1-a0a0-0a008517fb7d failed: card declined
+2026-12-19T10:02:02.427Z FATAL out of memory in process 31295 (heap 1938MB)
+2026-12-19T10:02:04.711Z WARN slow query took 1730ms: SELECT * FROM orders WHERE id = 98224
+2026-12-19T10:02:05.420Z INFO user 1269 logged in from 10.154.116.60
+2026-12-19T10:02:07.983Z INFO worker email-3 started pid=57971
+2026-12-19T10:02:10.751Z INFO GET /api/products/4861 200 287ms
+2026-12-19T10:02:11.729Z INFO order 49479 shipped to Pune via FedEx
+2026-12-19T10:02:13.291Z INFO sent password reset email to farid@example.com
+2026-12-19T10:02:15.620Z INFO sent password reset email to bob@example.com
+2026-12-19T10:02:17.483Z DEBUG cache hit for key session:6e7163ef5f7d in 2ms
+2026-12-19T10:02:18.638Z INFO user 9652 logged in from 10.92.28.196
+2026-12-19T10:02:20.211Z INFO GET /api/products/3071 304 59ms
+2026-12-19T10:02:22.515Z INFO GET /api/products/4416 200 33ms
+2026-12-19T10:02:23.014Z ERROR card 4111111111111111 rejected for customer chen
+2026-12-19T10:02:24.693Z INFO sent password reset email to diya@example.com
+2026-12-19T10:02:27.053Z WARN slow query took 1307ms: SELECT * FROM carts WHERE id = 5560
+2026-12-19T10:02:27.863Z INFO GET /api/products/347 200 153ms
+2026-12-19T10:02:29.790Z INFO GET /api/products/35 200 6ms
+2026-12-19T10:02:30.810Z INFO user 3925 logged in from 192.85.222.131
+2026-12-19T10:02:33.057Z INFO user 3239 logged in from 10.205.52.104
+2026-12-19T10:02:34.258Z WARN disk usage at 80% on /dev/sda2
+2026-12-19T10:02:37.247Z INFO sent password reset email to alice@example.com
+2026-12-19T10:02:37.668Z DEBUG cache hit for key session:1ecb6bd2cd2d in 1ms
+2026-12-19T10:02:39.816Z INFO sent password reset email to emma@example.com
+2026-12-19T10:02:42.580Z WARN slow query took 1240ms: SELECT * FROM carts WHERE id = 76050
+2026-12-19T10:02:43.917Z WARN disk usage at 99% on /dev/sdc2
+2026-12-19T10:02:45.515Z ERROR payment 96a9c41d-4238-4db8-a206-c1e13a606f0b failed: card declined

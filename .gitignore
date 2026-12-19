@@ -17,6 +17,9 @@ coverage/
 logs/
 *.log
 npm-debug.log*
+# ...except sample logs that tests and docs depend on (BUG_LOG #4)
+!server/tests/fixtures/*.log
+!docs/samples/*.log
 
 # Local data (Docker volumes are named, but just in case)
 data/
