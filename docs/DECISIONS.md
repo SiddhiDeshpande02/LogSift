@@ -137,3 +137,77 @@ Newest entries go at the bottom.
 ## D-019 Env variable renamed `MONGO_URL` → `MONGO_URI`
 
 - Matches the Phase 0 plan text and Mongoose's own terminology.
+
+## D-020 Persistence order: templates → events → buckets → project stats
+
+- **Context:** without transactions (KNOWN_LIMITATIONS #2) a failure can stop a batch between
+  any two writes, and the client is expected to retry.
+- **Choice:** write templates first, so every event and bucket refers to a template that
+  exists; then events (with deterministic ids when a `batchId` is given, so a retry cannot
+  duplicate them); then the minute buckets; then project stats last, because the stats
+  returned _before_ the update drive the new-pattern warm-up check.
+- **Trade-off:** a retry after a late failure can double-count template and bucket totals.
+  Accepted for v1; the fix is a replica set with transactions.
+
+## D-021 Function-length rule: 40 lines for logic, 60 for JSX components
+
+- **Context:** the ~40-line rule is enforced as a lint warning. In React components the
+  markup alone takes 30–40 lines of flat, low-complexity code after Prettier wraps props.
+- **Choice:** `.jsx` files get a limit of 60; logic is pulled out of components into hooks
+  (`useAuthForm`) and small components (`Pager`, `ProjectGrid`, `PreviewResults`).
+- **Trade-off:** a looser limit for UI code; server code keeps 40.
+
+## D-022 Chart ranges are presets (`1h`, `6h`, `24h`, `7d`)
+
+- **Choice:** each preset fixes its bucket size (1, 5, 15 min, 2 h), so a chart always has
+  60–96 points and the aggregation cost is bounded. Arbitrary `from`/`to` is v2.
+
+## D-023 New-pattern warm-up
+
+- **Context:** on a project's first batches every pattern is "new"; alerting on all of them
+  would bury the real signal.
+- **Choice:** no `new_template` anomaly while the project has fewer than 500 lines before the
+  batch, or for templates first seen within 10 minutes of the project's first event.
+- **Trade-off:** a genuinely new pattern in the first 10 minutes is not flagged.
+
+## D-024 Spikes are detected by a job on closed minute buckets
+
+- **Choice:** a 60-second job (with an in-process guard against overlapping runs) evaluates
+  only buckets whose minute has ended, within the last 5 minutes, with count ≥ 20. Baseline:
+  EWMA over up to 60 previous minutes, zero-filled (D-004). All of count ≥ 3 × mean,
+  count > mean + 3σ and count ≥ 20 must hold; then a 15-minute cooldown per template.
+  `dedupeKey` (unique per project) makes reruns harmless.
+- **Why not on ingest:** a minute that is still filling would be compared while incomplete,
+  and spikes would depend on how clients batch their requests.
+- **Trade-off:** 1–2 minutes of detection latency.
+
+## D-025 Cross-module hooks instead of direct imports
+
+- **Context:** ingest must trigger new-pattern detection, and the overview must show open
+  anomalies, but ingest and templates should not depend on the anomalies module.
+- **Choice:** small registries (`onBatchPersisted`, `addOverviewContributor`) backed by
+  `Set`s; the anomalies module registers itself from `createApp()`. A `Set` makes repeated
+  registration (tests create many apps) harmless.
+
+## D-026 The seed script sends logs through the HTTP API
+
+- **Choice:** `scripts/seed.js` creates the demo user and project directly, then posts the
+  generated lines to `/api/v1/ingest` in 2000-line batches, like a real client would.
+- **Why:** the demo exercises the real path (auth, parsing, queue, persistence, anomaly
+  hooks) and doubles as a throughput check (~18k lines/s locally).
+- **Trade-off:** the API must be running before `npm run seed`.
+
+## D-027 Client dependency versions
+
+- `vitest@4` and `jsdom@28`: the newest majors require Node 22; the project targets Node 20.
+- `react-is` is a peer of Recharts 3, and `@testing-library/dom` a peer of
+  `@testing-library/react@16`; both are listed explicitly so `npm install` resolves them.
+- React 18 as specified; React Router 7 and TanStack Query 5 are current and support it.
+- No CSS framework: one hand-written `styles.css` with CSS variables keeps the bundle and
+  the dependency list small.
+
+## D-028 Trimmed v1 scope
+
+- **Context:** the full plan (Phases 2–10) was larger than the time available.
+- **Choice:** v1 ships the complete core loop (mine → ingest → explore → detect → triage)
+  with tests; everything else is listed as v2 in the README and KNOWN_LIMITATIONS.

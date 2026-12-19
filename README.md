@@ -8,8 +8,8 @@ expensive and heavy to set up. LogSift mines log templates with its own Drain-st
 so 5 million lines become ~143 patterns, and it raises an anomaly when a new pattern appears
 or an existing one explodes.
 
-> Status: **Phase 1, auth and projects.** See [docs/PLAN.md](docs/PLAN.md) for the phase map
-> and [docs/PHASE_NOTES.md](docs/PHASE_NOTES.md) for progress.
+> Status: **v1 complete**: mining, ingestion, explorer, anomaly detection and web UI. See
+> [docs/PHASE_NOTES.md](docs/PHASE_NOTES.md) for what was built and verified in each phase.
 
 Further reading: [Algorithm](docs/ALGORITHM.md) · [Design decisions](docs/DECISIONS.md) ·
 [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Architecture](docs/ARCHITECTURE.md) ·
@@ -19,26 +19,28 @@ Further reading: [Algorithm](docs/ALGORITHM.md) · [Design decisions](docs/DECIS
 
 ## 2. Features
 
-| ID           | Feature                                                          | Status |
-| ------------ | ---------------------------------------------------------------- | ------ |
-| F8           | Accounts, projects, per-project API keys                         | ✅     |
-| F2           | Token-preserving masking and PII redaction                       | ⏳     |
-| F3           | Template mining engine (Drain-style parse tree)                  | ⏳     |
-| F9           | Playground: paste logs, see templates, nothing stored            | ⏳     |
-| F1           | Ingestion: JSON, text/plain, file upload, idempotent batches     | ⏳     |
-| F7           | Per-project retention via TTL                                    | ⏳     |
-| F4–F6, F16   | Template explorer, detail, event search, overview                | ⏳     |
-| F10–F12      | New-pattern detection, deploy markers, spikes, anomaly inbox     | ⏳     |
-| F13–F15, F17 | Alert webhooks, template management, compare windows, CSV export | ⏳     |
-| F18          | Rate limits and daily quota                                      | ⏳     |
+| ID       | Feature                                                                 | v1  |
+| -------- | ----------------------------------------------------------------------- | --- |
+| F8       | Accounts, projects, per-project API keys (hashed, shown once)           | ✅  |
+| F2       | Token-preserving masking and PII redaction                              | ✅  |
+| F3       | Template mining engine (Drain-style parse tree, own implementation)     | ✅  |
+| F9       | Playground: paste logs, see templates, nothing stored                   | ✅  |
+| F1       | Ingestion: JSON and text/plain, idempotent batches                      | ✅  |
+| F7       | Per-project retention via TTL                                           | ✅  |
+| F4, F5   | Template explorer (search, filter, sort) and detail (chart, raw events) | ✅  |
+| F16      | Project overview: volume, compression, error rate, top templates        | ✅  |
+| F10, F12 | New-pattern and spike detection, anomaly inbox (acknowledge / resolve)  | ✅  |
 
-**Roadmap (not in v1):** audit log, team roles, live tail, CLI shipper, embedding-based
-template merging, multi-instance scaling, billing, SSO.
+**Roadmap (v2):** event search across templates, parameter distributions, file upload,
+multi-line joining (stack traces), deploy markers, alert webhooks, template rename / ignore /
+merge, compare windows, CSV export, rate limits and daily quota, benchmark and e2e smoke
+scripts, deployment. Later: team roles, live tail, CLI shipper, embedding-based merging,
+multi-instance scaling, SSO. Trade-offs of v1: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
 ## 3. Technologies
 
 - **Server:** Node 20+, Express 4, MongoDB 7, Mongoose 8, Zod, jsonwebtoken, bcryptjs,
-  helmet, cors, express-rate-limit, multer, pino
+  helmet, cors, pino
 - **Client:** React 18, Vite, React Router, TanStack Query, Recharts
 - **Testing:** Jest, Supertest, Vitest, React Testing Library
 - **Tooling:** npm workspaces, ESLint, Prettier, Docker Compose, GitHub Actions
@@ -53,15 +55,15 @@ flowchart LR
   API --> DB[(MongoDB 7)]
 ```
 
-| Path                     | Purpose                                                      |
-| ------------------------ | ------------------------------------------------------------ |
-| `server/src/core/`       | Pure algorithms: tokenize, mask, parse tree, spike EWMA      |
-| `server/src/modules/`    | auth, projects, ingest, templates, events, anomalies, alerts |
-| `server/src/middleware/` | request id, auth, validation, errors, rate limits            |
-| `server/src/config/`     | env validation, logger, database                             |
-| `server/src/jobs/`       | periodic spike detection                                     |
-| `client/src/`            | api, components, pages, hooks, lib                           |
-| `docs/`                  | plan, architecture, API, decisions, logs                     |
+| Path                     | Purpose                                                    |
+| ------------------------ | ---------------------------------------------------------- |
+| `server/src/core/`       | Pure algorithms: tokenize, mask, parse tree, spike EWMA    |
+| `server/src/modules/`    | auth, projects, mine, ingest, templates, events, anomalies |
+| `server/src/middleware/` | request id, JWT / API-key auth, validation, errors         |
+| `server/src/config/`     | env validation, logger, database                           |
+| `server/src/jobs/`       | periodic spike detection                                   |
+| `client/src/`            | api, components, pages, hooks, lib                         |
+| `docs/`                  | plan, architecture, API, decisions, logs                   |
 
 Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -79,20 +81,42 @@ npm run db:up                    # MongoDB 7 on 127.0.0.1:27017
 
 ## 6. How to run
 
-| Task                  | Command                                 |
-| --------------------- | --------------------------------------- |
-| Start MongoDB         | `npm run db:up`                         |
-| Stop MongoDB          | `npm run db:down`                       |
-| Lint / format check   | `npm run lint` / `npm run format:check` |
-| Tests (needs MongoDB) | `npm test`                              |
-| Tests with coverage   | `npm run test:coverage`                 |
-| API dev server        | `npm run dev` (http://localhost:4000)   |
-| Seed demo data        | `npm run seed`                          |
-| Client dev server     | _Phase 5_                               |
+**Quick demo** (three terminals):
+
+```bash
+npm run db:up          # 1. MongoDB
+npm run dev            # 2. API on http://localhost:4000
+npm run dev:client     # 3. UI on http://localhost:5173
+npm run seed           # then, in any terminal: demo user, project and ~20k log lines
+```
+
+Sign in at http://localhost:5173 as `demo@logsift.local` / `demo-password`. The seed ends
+with a burst of one error pattern and a brand-new pattern; within about a minute both appear
+in **Anomalies** (the spike job runs every 60 s). `npm run seed -- --lines 100000` seeds more.
+
+| Task                         | Command                                      |
+| ---------------------------- | -------------------------------------------- |
+| Start / stop MongoDB         | `npm run db:up` / `npm run db:down`          |
+| API dev server               | `npm run dev` (http://localhost:4000)        |
+| Client dev server            | `npm run dev:client` (http://localhost:5173) |
+| Seed demo data (API running) | `npm run seed`                               |
+| All tests (needs MongoDB)    | `npm test`                                   |
+| Server tests with coverage   | `npm run test:coverage`                      |
+| Client tests only            | `npm test -w client`                         |
+| Production build of the UI   | `npm run build` (→ `client/dist`)            |
+| Lint / format check          | `npm run lint` / `npm run format:check`      |
+
+Send your own logs with the project's API key (Settings shows a ready-to-run command):
+
+```bash
+curl -X POST http://localhost:4000/api/v1/ingest \
+  -H "X-API-Key: <your key>" -H "Content-Type: text/plain" \
+  --data-binary @server/tests/fixtures/sample.log
+```
 
 ## 7. Screenshots / demo
 
-_Added in Phase 5_ (`docs/screenshots/`).
+_To be added by the author_ (`docs/screenshots/`).
 
 ## 8. AI development experience with Code0
 

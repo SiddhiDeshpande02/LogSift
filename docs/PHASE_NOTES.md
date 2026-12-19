@@ -68,3 +68,75 @@ API keys.
 - Deleting a project does not yet delete its templates/events (those collections arrive in
   Phases 3–4; cascade delete is added there).
 - Rate limiting on login/register comes with Phase 8.
+
+---
+
+## Scope change: v1
+
+After Phase 1 the plan was trimmed to a v1 that delivers the full core loop (D-028). The
+Phase 2–10 items left out are listed in the README roadmap and in KNOWN_LIMITATIONS. Phases
+below are numbered as in PLAN.md; Phase 6 was built before Phase 5 so the UI could show real
+anomalies.
+
+## Phase 2: Mining engine and playground API (F2, F3, F9)
+
+**Built**
+
+- `core/`: tokenizer, token-preserving masker (TS, UUID, IP, EMAIL, CARD with Luhn, HEX,
+  NUM, custom rules), `redactPII`, Drain-style `TemplateMiner` (insert, match, merge,
+  rebuild from stored templates), `extractParams`, `parseLine` (leading timestamp + level),
+  EWMA `detectSpike` and `inCooldown`. No framework or database imports (lint-enforced).
+- `POST /api/mine/preview` with a throwaway miner.
+- Fixture generator and a 200-line sample log with 12 known patterns.
+
+**Verified:** 78 core tests at 100% line coverage; the fixture yields exactly 12 templates and
+the result is stable across shuffled input orders. 149 tests in total.
+
+## Phase 3: Ingestion and persistence (F1, F7)
+
+**Built:** `POST /api/v1/ingest` (JSON and text/plain), size and line limits, idempotent
+batches (`IngestBatch`, 24 h TTL, 409 while processing), per-project queue, miner cache with
+idle eviction, persistence order D-020, TTL on events and buckets, cascade delete, seed via
+HTTP (D-026).
+
+**Verified:** 170 tests. Seed of 20,240 lines → 16 templates, with
+events = `stats.totalLines` = sum of template counts; 101,040 lines in 5.4 s (~18.6k
+lines/s). Bug #1 found here.
+
+## Phase 4: Query APIs (F4, F5, F16)
+
+**Built:** template list (sort, level, literal search, pages), detail, zero-filled timeline
+from minute buckets, per-template events with keyset cursor and parameters, project overview.
+
+**Verified:** 192 tests.
+
+## Phase 6: Anomaly engine (F10, F12)
+
+**Built:** `new_template` anomalies after each batch (with warm-up, D-023), spike job on closed
+buckets (D-024), anomaly list and status updates, open count in the overview, hooks D-025.
+
+**Verified:** 206 tests; lint clean. Live run: seed, wait ~65 s → one `new_template`
+("cache eviction storm…", high) and one spike ("payment gateway timeout…", 36 lines/min vs
+baseline 2.5, ratio 14.1, high). Bug #2 found here.
+
+## Phase 5: Web client
+
+**Built:** React 18 + Vite SPA: login/register, projects (create with reveal-once API key and
+a ready-to-run curl), overview (stat cards, volume chart, top templates), template explorer,
+template detail (chart, raw events with highlighted parameters), anomaly inbox
+(acknowledge/resolve/reopen), settings (mining parameters, key rotation, delete), playground.
+One API client with a single error type; TanStack Query with 10 s polling on live screens.
+
+**Verified**
+
+- 8 Vitest + React Testing Library tests: `TemplateText` (placeholder chips),
+  `TemplateTable` (sort state and `aria-sort`), `ErrorState` (API vs network errors).
+- `vite build` succeeds; lint and Prettier clean. ESLint checked to flag unused JSX imports.
+- Live check against the seeded API from the dev origin: CORS preflight, login, and every
+  call the pages make (overview, filtered templates, detail, timeline, events, anomalies,
+  preview, settings PATCH) return the shapes the pages read.
+- Full server suite still 206/206; coverage 96.5% lines overall, 100% lines in `core/`.
+- Bug #3 found here.
+
+**Not verified by automation:** visual layout and click-through in a real browser (left for
+the author's review).
