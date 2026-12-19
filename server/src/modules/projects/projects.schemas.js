@@ -24,12 +24,17 @@ const maskRule = z
   .object({
     name: z.string().trim().min(1).max(50),
     pattern: regexSource,
-    replacement: z.string().min(1).max(50),
+    // No whitespace: a replacement must not split a token (see core/mask.js).
+    replacement: z
+      .string()
+      .min(1)
+      .max(50)
+      .regex(/^\S+$/, 'Replacement must not contain whitespace'),
   })
   .strict();
 
 // Ranges are guard rails, not tuning advice: see docs/DECISIONS.md D-016.
-const settings = z
+export const settings = z
   .object({
     similarity: z.number().min(0.1).max(1),
     depth: z.number().int().min(3).max(8),

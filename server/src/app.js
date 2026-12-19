@@ -8,6 +8,7 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { requestId } from './middleware/requestId.js';
 import { authRouter } from './modules/auth/auth.routes.js';
 import { healthRouter } from './modules/health/health.routes.js';
+import { mineRouter } from './modules/mine/mine.routes.js';
 import { projectsRouter } from './modules/projects/projects.routes.js';
 
 /**
@@ -40,6 +41,7 @@ export function createApp() {
   app.use(healthRouter);
   app.use('/api/auth', authRouter);
   app.use('/api/projects', projectsRouter);
+  app.use('/api/mine', mineRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

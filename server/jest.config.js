@@ -10,7 +10,9 @@ export default {
   testMatch: ['<rootDir>/tests/**/*.test.js'],
   testTimeout: 15000,
   collectCoverageFrom: ['src/**/*.js', '!src/server.js'],
+  // Plan thresholds: the algorithm core is held to a higher bar than the rest.
   coverageThreshold: {
-    global: { statements: 85, branches: 75, functions: 85, lines: 85 },
+    global: { statements: 75, branches: 75, functions: 75, lines: 75 },
+    './src/core/': { statements: 90, branches: 90, functions: 90, lines: 90 },
   },
 };
